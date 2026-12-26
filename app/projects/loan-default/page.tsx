@@ -232,18 +232,25 @@ export default function ProjectPage() {
 
       <CodeBlock code={code} />
 
-      <a
-        href="/projects/Ryan_Report.pdf"
-        target="_blank"
-        className="inline-block mt-8 link"
-      >
-        Read the full analysis →
-      </a>
+      {/* Both links are inline-level. JSX strips whitespace containing a
+          newline between elements, so with no wrapper they rendered with
+          no gap at all — "analysis →← Back to work" as one run, at
+          every width. A flex row gives them real separation, and they
+          stack rather than crowd on a narrow phone. */}
+      <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-7">
+        <a
+          href="/projects/Ryan_Report.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="link"
+        >
+          Read the full analysis →
+        </a>
 
-
-      <Link href="/#work" className="link text-sm">
-        ← Back to work
-      </Link>
+        <Link href="/#work" className="link text-sm">
+          ← Back to work
+        </Link>
+      </div>
     </section>
   );
 }
